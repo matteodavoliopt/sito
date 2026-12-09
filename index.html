@@ -531,14 +531,34 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     document.querySelectorAll(".hit").forEach(function(x){x.classList.remove("hit")});
     el.classList.add("hit");
     setTimeout(function(){el.classList.remove("hit")},2200);
-    requestAnimationFrame(function(){ reveal(el,smooth); });
+    requestAnimationFrame(function(){ toTop(el,smooth); });
+    return true;
+  }
+  // porta l'inizio di "el" subito sotto la barra in alto
+  function toTop(el,smooth){
+    var t=el;
+    if(el.tagName==="SECTION"||el.tagName==="MAIN"){ t=el.querySelector(".wrap")||el; }
+    if(el.id==="inizio"||el.classList.contains("hero")){ window.scrollTo({top:0,behavior:smooth?"smooth":"auto"}); return; }
+    var top=document.querySelector(".top").getBoundingClientRect().bottom+16;
+    var dy=t.getBoundingClientRect().top-top;
+    if(Math.abs(dy)>1) window.scrollBy({top:dy,behavior:smooth?"smooth":"auto"});
+  }
+  function goSection(id,smooth){
+    var el=document.getElementById(id);
+    if(!el)return false;
+    requestAnimationFrame(function(){ toTop(el,smooth); });
     return true;
   }
   document.addEventListener("click",function(e){
-    var a=e.target.closest('a[href^="#ob-"],a[href^="#mx-"]');
-    if(a&&go(a.getAttribute("href").slice(1),true))e.preventDefault();
+    var a=e.target.closest('a[href^="#"]');
+    if(!a)return;
+    var id=a.getAttribute("href").slice(1);
+    if(!id)return;
+    var ok=/^(ob|mx)-/.test(id)?go(id,true):goSection(id,true);
+    if(ok){e.preventDefault();try{history.replaceState(null,"","#"+id)}catch(_){}}
   });
   if(/^#(ob|mx)-/.test(location.hash))go(location.hash.slice(1),false);
+  else if(location.hash.length>1)goSection(location.hash.slice(1),false);
 })();
 </script>
 <script>
