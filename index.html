@@ -313,7 +313,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 @media (min-width:701px){.tbtn{display:inline-flex!important}}
 @media (max-width:700px){.hero .cta{display:none}}
 @media (max-width:700px){
-  .hero{align-items:stretch;padding-block:28px 96px;min-height:calc(100svh - 64px - env(safe-area-inset-top,0px))}
+  .hero{align-items:stretch;padding-block:28px 24px;min-height:calc(100svh - 64px - 72px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
   .hero::before{background:linear-gradient(180deg,rgba(14,15,15,.42) 0,rgba(14,15,15,.6) 60vw,#0E0F0F 118vw)}
   .hero h1{font-size:clamp(40px,12vw,52px)}
   .hero .lead{font-size:16px;margin-top:10px}
