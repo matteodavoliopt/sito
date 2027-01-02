@@ -757,10 +757,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     },{passive:true});
   }
 
-  // 3. il tratteggio della lezione si disegna scendendo e accende le tappe una alla volta
+  // 3. il tratteggio della lezione parte da solo entrando nella sezione e accende le tappe una alla volta
   var way=document.querySelector(".way");
   if(way){
-    var li=[].slice.call(way.children),seg=[],cur=-1,goal=-1,last=0,raf=0;
+    var li=[].slice.call(way.children),seg=[],cur=-1,last=0;
     li.forEach(function(l,k){
       var v=l.querySelector(".ln");if(!v)return;
       var line=v.querySelector("path"),m=line.cloneNode(),box=document.createElementNS("http://www.w3.org/2000/svg","mask");
@@ -778,29 +778,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         g.box.setAttribute("x",-10);g.box.setAttribute("y",-10);g.box.setAttribute("width",w+20);g.box.setAttribute("height",h+20);
         g.len=g.m.getTotalLength();g.m.style.strokeDasharray=g.len+" "+(g.len+20);
       });
-      draw();aim();
+      draw();
     };
     var draw=function(){
       seg.forEach(function(g,k){g.m.style.strokeDashoffset=g.len*(1-Math.max(0,Math.min(1,cur-k)))+.5});
       li.forEach(function(l,k){if(cur>=k-.02)l.classList.add("on")});
     };
-    var aim=function(){
-      var y=innerHeight*.7,c=li.map(function(l){var r=l.getBoundingClientRect();return r.top+r.height/2}),t=-1;
-      for(var k=0;k<c.length;k++)if(y>=c[k])t=k+(k<c.length-1?Math.min(1,(y-c[k])/(c[k+1]-c[k])):0);
-      if(t>goal)goal=t;
-      if(goal>cur&&!raf){last=performance.now();raf=requestAnimationFrame(step)}
-    };
     var step=function(now){
-      var dt=Math.min(.05,(now-last)/1000);last=now;
-      if(cur<0)cur=0;
-      cur+=Math.min((goal-cur)*Math.min(1,dt*9),dt*3.2);
-      if(goal-cur<.004)cur=goal;
+      cur=Math.min(li.length-1,Math.max(0,cur)+Math.min(.05,(now-last)/1000)*1.7);last=now;
       draw();
-      raf=cur<goal?requestAnimationFrame(step):0;
-      if(!raf&&goal>=li.length-1)removeEventListener("scroll",aim);
+      if(cur<li.length-1)requestAnimationFrame(step);
     };
+    var go=new IntersectionObserver(function(en){
+      var x=en[en.length-1];
+      if(!x.isIntersecting&&x.boundingClientRect.top>0)return;
+      go.disconnect();last=performance.now();requestAnimationFrame(step);
+    },{rootMargin:"0px 0px -30% 0px"});
     way.classList.add("live");size();
-    addEventListener("scroll",aim,{passive:true});addEventListener("resize",size);
+    go.observe(li[0]);addEventListener("resize",size);
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);
   }
 })();
