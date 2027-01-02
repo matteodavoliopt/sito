@@ -224,12 +224,16 @@ p{margin:0}
 /* la tua lezione con me */
 .lesson .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(28px,5vw,64px);align-items:center}
 .lesson .txt{display:grid;gap:14px}
-.pts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.pts li{display:grid;grid-template-columns:120px 1fr;gap:4px 16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
-.pts h3{font-size:24px;color:var(--accent)}
-.pts p{color:var(--muted);font-size:15.5px;line-height:1.5}
+.way{--gap:42px;list-style:none;margin:0;padding:0;display:grid;gap:var(--gap)}
+.way li{position:relative;display:flex;align-items:center;gap:16px;min-height:60px}
+.way li:nth-child(even){flex-direction:row-reverse;text-align:right}
+.way .ic{flex:none;width:60px;height:60px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--accent);display:grid;place-items:center}
+.way .ic svg{width:28px;height:28px}
+.way p{font-weight:600;font-size:17px;line-height:1.35;max-width:17em;text-wrap:balance}
+.way .ln{position:absolute;top:100%;left:30px;width:calc(100% - 60px);height:var(--gap);overflow:visible;pointer-events:none}
+.way li:nth-child(even) .ln{transform:scaleX(-1)}
+.way .ln path{fill:none;stroke:var(--muted);stroke-opacity:.6;stroke-width:1.75;stroke-dasharray:6 7;stroke-linecap:round}
 @media (max-width:820px){.lesson .wrap{grid-template-columns:1fr}}
-@media (max-width:520px){.pts li{grid-template-columns:96px 1fr;gap:4px 12px}.pts h3{font-size:21px}}
 
 /* riquadri servizi */
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -444,11 +448,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <h2>Impara tecnica e intensità corretta</h2>
       <p class="lead">Per migliorare non basta allenarsi: bisogna allenarsi in sicurezza, con gli esercizi e i carichi adeguati.</p>
     </div>
-    <ul class="pts">
-        <li><h3>Tecnica</h3><p>Ti mostro il movimento, ti guardo mentre lo esegui e correggiamo insieme gli errori.</p></li>
-        <li><h3>Intensità</h3><p>Troviamo il carico e lo sforzo giusti per il tuo livello, e impari a riconoscerli.</p></li>
-        <li><h3>Autonomia</h3><p>Quello che impari a lezione lo ritrovi nella tua app, per allenarti bene anche da solo.</p></li>
-      </ul>
+    <ol class="way">
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg></span><p>60 minuti a nostra disposizione</p><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C0 75 100 25 100 100" vector-effect="non-scaling-stroke"/></svg></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2.2"/><path d="M9 4.500V3h6v1.500M8.700 10.500l1.200 1.200 2-2.200M14 10.700h1.800M8.700 15.500l1.200 1.200 2-2.200M14 15.700h1.800"/></svg></span><p>Seguiamo il programma d'allenamento su misura per te</p><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C0 75 100 25 100 100" vector-effect="non-scaling-stroke"/></svg></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h8M6.500 7.500v9M17.500 7.500v9M3.500 9.800v4.400M20.500 9.800v4.400"/></svg></span><p>Per imparare l'esecuzione corretta degli esercizi</p><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C0 75 100 25 100 100" vector-effect="non-scaling-stroke"/></svg></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5.500 13.500H12L11 21l7.500-10.500H12L13 3Z"/></svg></span><p>Per alzare l'intensità e l'efficienza dei tuoi allenamenti</p><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C0 75 100 25 100 100" vector-effect="non-scaling-stroke"/></svg></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.900-8-10.600A4.500 4.500 0 0 1 12 6.700a4.500 4.500 0 0 1 8 2.700C20 15.100 12 20 12 20Z"/><path d="M4.500 12h4l1.500-2.500 2.500 5 1.600-2.500h5.400"/></svg></span><p>Misuriamo le calorie che bruci con il cardiofrequenzimetro</p><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C0 75 100 25 100 100" vector-effect="non-scaling-stroke"/></svg></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.500 2.800v5.400c0 4.600-3.100 8-7.500 9.800-4.400-1.800-7.500-5.200-7.500-9.800V5.800L12 3Z"/><path d="M8.300 14l2.600-2.800 1.900 1.700 3-3.600M13.300 9.300h2.500v2.500"/></svg></span><p>Per progredire costantemente e in sicurezza</p></li>
+    </ol>
   </div>
 </section>
 
