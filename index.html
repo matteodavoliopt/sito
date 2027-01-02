@@ -739,7 +739,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       run=fig.map(function(f){return f.animate([
         {transform:"translateX(0)",offset:0,easing:"ease-in-out"},
         {transform:"translateX(-90px)",offset:.5,easing:"ease-in-out"},
-        {transform:"translateX(0)",offset:1}],{duration:1300,delay:250})});
+        {transform:"translateX(0)",offset:1}],{duration:800,delay:150})});
       run[0].onfinish=function(){run=[];sh.classList.remove("hint")};
     };
     var rest=function(){
