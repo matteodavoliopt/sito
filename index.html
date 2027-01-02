@@ -260,6 +260,7 @@ p{margin:0}
 
 /* schermate a tutto schermo */
 html.locked{overflow:hidden}
+.sheet:focus,.drawer:focus{outline:none}
 .sheet{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--fg)}
 .sheet.warm{background:var(--warm-soft)}
 .sheet[open]{display:flex;flex-direction:column;animation:sheet .22s ease-out}
@@ -652,6 +653,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     document.querySelectorAll(".sheet[open]").forEach(function(x){ if(x!==sh)x.close(); });
     if(!sh.open){
       sh.showModal();
+      sh.tabIndex=-1;sh.focus({preventScroll:true}); // non sulla X, che verrebbe evidenziata
       sh.querySelectorAll("details").forEach(function(x){x.open=false});
       sh.querySelector(".shb").scrollTop=0;
     }
@@ -698,7 +700,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <script>
 (function(){
   var b=document.querySelector(".burger"),d=document.getElementById("menu"),sc=document.querySelector(".scrim");
-  function open(){sc.hidden=false;requestAnimationFrame(function(){sc.classList.add("on");d.classList.add("on")});d.setAttribute("aria-hidden","false");b.setAttribute("aria-expanded","true");document.body.style.overflow="hidden";setTimeout(function(){d.querySelector(".dx").focus()},50)}
+  function open(){sc.hidden=false;requestAnimationFrame(function(){sc.classList.add("on");d.classList.add("on")});d.setAttribute("aria-hidden","false");b.setAttribute("aria-expanded","true");document.body.style.overflow="hidden";setTimeout(function(){d.tabIndex=-1;d.focus({preventScroll:true})},50)}
   function close(){sc.classList.remove("on");d.classList.remove("on");d.setAttribute("aria-hidden","true");b.setAttribute("aria-expanded","false");document.body.style.overflow="";setTimeout(function(){sc.hidden=true},280)}
   b.addEventListener("click",open);sc.addEventListener("click",close);d.querySelector(".dx").addEventListener("click",close);
   d.querySelectorAll("a").forEach(function(a){a.addEventListener("click",close)});
