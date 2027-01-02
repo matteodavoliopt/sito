@@ -239,8 +239,8 @@ p{margin:0}
 .rv{opacity:0;transform:translateY(44px)}
 .rv.in{opacity:1;transform:none;transition:opacity .8s ease-out var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .shots.hint{scroll-snap-type:none}
-.way.live .ic{opacity:0;transform:scale(.6);transition:opacity .35s,transform .5s cubic-bezier(.3,1.4,.5,1)}
-.way.live p{opacity:0;transform:translateY(12px);transition:opacity .5s .08s,transform .5s .08s}
+.way.live .ic{opacity:0;transform:scale(.6);transition:opacity .25s,transform .38s cubic-bezier(.3,1.4,.5,1)}
+.way.live p{opacity:0;transform:translateY(12px);transition:opacity .35s .05s,transform .35s .05s}
 .way.live li.on .ic,.way.live li.on p{opacity:1;transform:none}
 
 /* riquadri servizi */
@@ -739,7 +739,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       run=fig.map(function(f){return f.animate([
         {transform:"translateX(0)",offset:0,easing:"ease-in-out"},
         {transform:"translateX(-90px)",offset:.5,easing:"ease-in-out"},
-        {transform:"translateX(0)",offset:1}],{duration:1700,delay:350})});
+        {transform:"translateX(0)",offset:1}],{duration:1300,delay:250})});
       run[0].onfinish=function(){run=[];sh.classList.remove("hint")};
     };
     var rest=function(){
@@ -787,7 +787,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       li.forEach(function(l,k){if(cur>=k-.02)l.classList.add("on")});
     };
     var step=function(now){
-      cur=Math.min(li.length-1,Math.max(0,cur)+Math.min(.05,(now-last)/1000)*1.7);last=now;
+      cur=Math.min(li.length-1,Math.max(0,cur)+Math.min(.05,(now-last)/1000)*3);last=now;
       draw();
       if(cur<li.length-1)requestAnimationFrame(step);
     };
