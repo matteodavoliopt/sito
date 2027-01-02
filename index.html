@@ -708,8 +708,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <script>
 (function(){
   if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  // 1. "Come lavoro": titolo e passi salgono poco alla volta
-  var els=[].slice.call(document.querySelectorAll("#metodo .head,#metodo .step"));
+  // 1. salgono poco alla volta: "Come lavoro" (titolo e passi) e i titoli di app e lezione
+  var els=[].slice.call(document.querySelectorAll("#metodo .head,#metodo .step,#app .head,#lezione .txt"));
   els=els.filter(function(e){return e.getBoundingClientRect().top>innerHeight*.9});
   els.forEach(function(e){e.classList.add("rv")});
   function reveal(e,d){
